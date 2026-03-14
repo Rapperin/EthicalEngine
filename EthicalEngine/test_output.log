@@ -1,0 +1,246 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.ethicalengine:core >-----------------------
+[INFO] Building EthicalEngine 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /Users/rapperin/Desktop/EthicalTree/EthicalEngine/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ethicalengine.core.controller.DecisionControllerTest
+04:15:04.170 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ethicalengine.core.controller.DecisionControllerTest]: DecisionControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+04:15:04.236 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ethicalengine.core.EthicalEngineApplication for test class com.ethicalengine.core.controller.DecisionControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-03-14T04:15:04.441+03:00  INFO 32990 --- [EthicalEngine] [           main] c.e.c.controller.DecisionControllerTest  : Starting DecisionControllerTest using Java 23.0.2 with PID 32990 (started by rapperin in /Users/rapperin/Desktop/EthicalTree/EthicalEngine)
+2026-03-14T04:15:04.441+03:00  INFO 32990 --- [EthicalEngine] [           main] c.e.c.controller.DecisionControllerTest  : The following 1 profile is active: "dev"
+2026-03-14T04:15:04.905+03:00  INFO 32990 --- [EthicalEngine] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-14T04:15:04.982+03:00  INFO 32990 --- [EthicalEngine] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 4 JPA repository interfaces.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/rapperin/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-03-14T04:15:05.812+03:00  INFO 32990 --- [EthicalEngine] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-14T04:15:05.848+03:00  INFO 32990 --- [EthicalEngine] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-03-14T04:15:05.876+03:00  INFO 32990 --- [EthicalEngine] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-14T04:15:05.940+03:00  INFO 32990 --- [EthicalEngine] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-14T04:15:05.955+03:00  INFO 32990 --- [EthicalEngine] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-14T04:15:06.045+03:00  INFO 32990 --- [EthicalEngine] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ethical_engine user=SA
+2026-03-14T04:15:06.046+03:00  INFO 32990 --- [EthicalEngine] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-14T04:15:06.058+03:00  WARN 32990 --- [EthicalEngine] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-14T04:15:06.481+03:00  INFO 32990 --- [EthicalEngine] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table decision (
+        id bigint generated by default as identity,
+        description varchar(255),
+        name varchar(255),
+        user_id bigint,
+        value_profile_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table outcome_node (
+        id bigint generated by default as identity,
+        description varchar(255),
+        financial_impact float(53) not null,
+        free_time_impact float(53) not null,
+        mental_health_impact float(53) not null,
+        moral_impact float(53) not null,
+        name varchar(255),
+        decision_id bigint,
+        parent_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table users (
+        id bigint generated by default as identity,
+        email varchar(255) not null,
+        name varchar(255),
+        password varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table value_profile (
+        id bigint generated by default as identity,
+        financial_weight float(53) not null,
+        free_time_weight float(53) not null,
+        mental_health_weight float(53) not null,
+        moral_weight float(53) not null,
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists UK6dotkott2kjsp8vw4d0m25fb7
+Hibernate: 
+    alter table if exists users 
+       add constraint UK6dotkott2kjsp8vw4d0m25fb7 unique (email)
+Hibernate: 
+    alter table if exists decision 
+       add constraint FKdhvcqrhcw2ih953uqp3evid49 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists decision 
+       add constraint FKbe2ya6tmu09ijmeqmj635ax5y 
+       foreign key (value_profile_id) 
+       references value_profile
+Hibernate: 
+    alter table if exists outcome_node 
+       add constraint FK7ahoxolq3uqm48chtru3afx5e 
+       foreign key (decision_id) 
+       references decision
+Hibernate: 
+    alter table if exists outcome_node 
+       add constraint FKa9kdsmhwd3up5yk3jr26bofwr 
+       foreign key (parent_id) 
+       references outcome_node
+Hibernate: 
+    alter table if exists value_profile 
+       add constraint FKe91fk92mqql368clvs1uwiui4 
+       foreign key (user_id) 
+       references users
+2026-03-14T04:15:06.517+03:00  INFO 32990 --- [EthicalEngine] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-14T04:15:06.880+03:00  INFO 32990 --- [EthicalEngine] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-03-14T04:15:06.897+03:00  WARN 32990 --- [EthicalEngine] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-14T04:15:07.217+03:00  INFO 32990 --- [EthicalEngine] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-03-14T04:15:07.217+03:00  INFO 32990 --- [EthicalEngine] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-03-14T04:15:07.218+03:00  INFO 32990 --- [EthicalEngine] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-03-14T04:15:07.237+03:00  INFO 32990 --- [EthicalEngine] [           main] c.e.c.controller.DecisionControllerTest  : Started DecisionControllerTest in 2.93 seconds (process running for 3.431)
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/decisions/100
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.ethicalengine.core.controller.DecisionController
+           Method = com.ethicalengine.core.controller.DecisionController#getDecision(Long, Authentication)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = java.lang.IllegalArgumentException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"error":"An internal server error occurred","message":"Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag."}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/decisions/100
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.ethicalengine.core.controller.DecisionController
+           Method = com.ethicalengine.core.controller.DecisionController#getDecision(Long, Authentication)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = java.lang.IllegalArgumentException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"error":"An internal server error occurred","message":"Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag."}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.321 s <<< FAILURE! -- in com.ethicalengine.core.controller.DecisionControllerTest
+[ERROR] com.ethicalengine.core.controller.DecisionControllerTest.shouldNotGetOtherUsersDecision -- Time elapsed: 0.059 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<404> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.ethicalengine.core.controller.DecisionControllerTest.shouldNotGetOtherUsersDecision(DecisionControllerTest.java:77)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DecisionControllerTest.shouldNotGetOtherUsersDecision:77 Status expected:<404> but was:<500>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.828 s
+[INFO] Finished at: 2026-03-14T04:15:07+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project core: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/rapperin/Desktop/EthicalTree/EthicalEngine/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

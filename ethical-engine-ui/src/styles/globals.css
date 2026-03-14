@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-engine-darkest: #0f172a;
+  --color-engine-dark: #1e293b;
+  --color-engine-base: #334155;
+  --color-engine-light: #475569;
+  --color-engine-lighter: #64748b;
+  --color-engine-accent: #38bdf8;
+  --color-engine-advantage: #f8fafc;
+  --color-engine-disadvantage: #020617;
+
+  --font-mono: "Fira Code", "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-engine-darkest);
+    color: #e5e7eb;
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: EthicalEngine
+  profiles:
+    active: dev
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:dummy-key}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:34723984723904820394820934820394820394820394823094823094823094820348230948230948230498230}
+      expiration: 86400000

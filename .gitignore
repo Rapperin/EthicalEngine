@@ -1,0 +1,25 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build & Dependencies
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# Secrets
+**/.env
+**/.env.local
+**/jwt-secret.txt
+
+# Docker
+docker-data/
+postgres_data/
